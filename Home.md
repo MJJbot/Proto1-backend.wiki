@@ -1,22 +1,36 @@
 # 백엔드 API
 
-## 1. Dashboard
+## 1. User
 
-#### 1.1. GET `/dashboard`
+#### 1.1. GET `/user`
 * **Request Body**  
   `None`
 * **Response Body**
   ```json
   {
     "userName": "name of user",
-    "userImg": "user img url", (Not_implemented)
+    "userImg": "user img url",
+    "channel": "channel url"
+  }
+  ```
+
+## 2. Dashboard
+
+#### 2.1. GET `/dashboard`
+* **Request Body**  
+  `None`
+* **Response Body**
+  ```json
+  {
+    "userName": "name of user",
+    "userImg": "user img url",
     "botEnabled": true
   }
   ```
 
-## 2. BotEnabled
+## 3. BotEnabled
 
-#### 2.1. PUT `/botEnabled`
+#### 3.1. PUT `/botEnabled`
 * **Request Body**
   ```json
   {
@@ -31,12 +45,12 @@
   ```
   > Echo request
 
-## 3. CustomQA
+## 4. CustomQA
 * **Response Body for All Methods**
   ```json
   {
     "userName": "name of user",
-    "userImg": "user img url",  (Not_implemented)
+    "userImg": "user img url",
     "QAlist": [
       {
         "id": "8qMoXK6I",
@@ -44,23 +58,22 @@
         "command": "!햄최몇",
         "answer": "5개 가능",
         "enabled": true
-      },
-      {
-        "id": "8qMoXK6I",
+      }, {
+        "id": "aeoi38v",
         "question": "비트코인 탈출각?",
         "command": "!비코",
         "answer": "존-버 가즈아~~",
         "enabled": false
-      }, ...
+      }
     ]
   }
   ```
 
-#### 3.1. GET `/customQA`
+#### 4.1. GET `/customQA`
 * **Request Body**  
   `None`
 
-#### 3.2. POST `/customQA`
+#### 4.2. POST `/customQA`
 * **Request Body**  
   ```json
   {
@@ -71,29 +84,28 @@
   }
   ```
 
-#### 3.3. PUT `/customQA/:id`
+#### 4.3. PUT `/customQA/:id`
 * **Request Body**  
   > Same as POST
 
-#### 3.4. DELETE `/customQA/:id`
+#### 4.4. DELETE `/customQA/:id`
 * **Request Body**  
   `None`
 
-## 4. PredefinedQA
+## 5. PredefinedQA
 * **Response Body for All Methods**
   ```json
   {
     "userName": "name of user",
-    "userImg": "user img url",  (Not_implemented)
+    "userImg": "user img url",
     "CategoryList": [
       {
         "cid": 1,
         "category": "프로필"
-      },
-      {
+      }, {
         "cid": 2,
         "category": "방송 설정"
-      }, ...
+      }
     ],
     "QAlist": [
       {
@@ -105,8 +117,7 @@
         "command": "!이름",
         "answer": "게임 방송하는 무진장이라고 합니다.",
         "enabled": true
-      },
-      {
+      }, {
         "cid": 1,
         "category": "프로필",
         "qid": 2,
@@ -115,8 +126,7 @@
         "command": "!나이",
         "answer": "",
         "enabled": false
-      },
-      {
+      }, {
         "cid": 2,
         "category": "방송설정",
         "qid": 3,
@@ -125,7 +135,7 @@
         "command": "!오늘게임",
         "answer": "1부 롤, 2부 하스스톤입니다.",
         "enabled": true
-      }, ...
+      }
     ]
   }
   ```
@@ -138,11 +148,11 @@
 
   > `qid` is unique in PredefinedQA (independent from `category`)
 
-#### 4.1. GET `/predefinedQA`
+#### 5.1. GET `/predefinedQA`
 * **Request Body**  
   `None`
 
-#### 4.2. PUT `/predefinedQA/:qid`
+#### 5.2. PUT `/predefinedQA/:qid`
 * **Request Body**  
   ```json
   {
@@ -151,25 +161,24 @@
   }
   ```
 
-#### 4.3. DELETE `/predefinedQA/:qid`
+#### 5.3. DELETE `/predefinedQA/:qid`
 * **Request Body**  
   `None`
 
-## 5. AutomaticQA
+## 6. AutomaticQA
 * **Response Body for All Methods**
   ```json
   {
     "userName": "name of user",
-    "userImg": "user img url",  (Not_implemented)
+    "userImg": "user img url",
     "CategoryList": [
       {
         "cid": 1,
         "category": "게임"
-      },
-      {
+      }, {
         "cid": 2,
         "category": "방송"
-      }, ...
+      }
     ],
     "QAlist": [
       {
@@ -187,8 +196,7 @@
             "caption": "롤 티어로 대체됩니다."
           }
         ]
-      },
-      {
+      }, {
         "cid": 1,
         "category": "게임",
         "qid": 2,
@@ -203,8 +211,7 @@
             "caption": "하스 덱으로 대체됩니다."
           }
         ]
-      },
-      {
+      }, {
         "cid": 2,
         "category": "방송",
         "qid": 3,
@@ -217,13 +224,12 @@
           {
             "token": "{{멤버수}}",
             "caption": "멤버 수로 대체됩니다."
-          },
-          {
+          }, {
             "token": "{{멤버목록}}",
             "caption": "멤버 목록으로 대체됩니다."
           }
         ]
-      }, ...
+      }
     ]
   }
   ```
@@ -236,11 +242,11 @@
 
   > `qid` is unique in AutomaticQA (independent from `category`)
 
-#### 5.1. GET `/automaticQA`
+#### 6.1. GET `/automaticQA`
 * **Request Body**  
   `None`
 
-#### 5.2. PUT `/automaticQA/:qid`
+#### 6.2. PUT `/automaticQA/:qid`
 * **Request Body**  
   ```json
   {
@@ -249,6 +255,72 @@
   }
   ```
 
-#### 5.3. DELETE `/automaticQA/:qid`
+#### 6.3. DELETE `/automaticQA/:qid`
 * **Request Body**  
   `None`
+
+## 7. RecommendQA
+* **Response Body for All Methods**
+  ```json
+  {
+    "userName": "name of user",
+    "userImg": "user img url",
+    "QAlist": [
+      {
+        "id" : "ai3jfu",
+        "questionRep": "어제 뭐 했어요?",
+        "questionList": [
+          {
+            "name": "나하",
+            "question": "어제 뭐 했어요?"
+          }, {
+            "name": "가바",
+            "question": "어제 뭐 함?"
+          }, {
+            "name": "다라",
+            "question": "어제 뭐 했음?"
+          }, {
+            "name": "마바",
+            "question": "어제 어떤거 했어요?"
+          }
+        ],
+        "donationMoney": 391000
+      }, {
+        "id" : "23fjfu",
+        "questionRep": "밥 먹었어요?",
+        "questionList": [
+          {
+            "name": "니이",
+            "question": "밥은 묵었나?"
+          }, {
+            "name": "어얼",
+            "question": "식사 했음?"
+          }, {
+            "name": "구울",
+            "question": "식사 하셨음?"
+          }
+        ],
+        "donationMoney": 154000
+      }, {
+        "id" : "928vawe",
+        "questionRep": "다음 일정 뭐예요?",
+        "questionList": [
+          {
+            "name": "가아",
+            "question": "일정 어떻게 돼요?"
+          }, {
+            "name": "나나나",
+            "question": "일정 뭐임?"
+          }, {
+            "name": "다아아",
+            "question": "다음 일정 뭐임?"
+          }, {
+            "name": "랄ㄹㄹ",
+            "question": "다음에 뭐함?"
+          }
+        ],
+        "donationMoney": 135000
+      }
+    ]
+  }
+  ```
