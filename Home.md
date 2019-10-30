@@ -324,3 +324,49 @@
     ]
   }
   ```
+
+#### 7.1. GET `/RecommendQA`
+* **Request Body**  
+  `None`
+
+#### 7.2. PUT `/RecommendQA/:id`
+* **Request Body**  
+  ```json
+  {
+    "command": "!어제",
+    "answer": "어제 놀이공원 갔어",
+    "use": true
+  }
+  ```
+
+#### 7.3. DELETE `/RecommendQA/:id`
+* **Request Body**  
+  `None`
+
+#### 7.4. POST  `/RecommendQA` for DEBUG  
+> Debug API for put dummy RecommendQA data to DB
+* **Request Body**  
+  ```json
+  {
+    "uid": 187773904,
+    "id" : "23fjfu",
+    "questionRep": "밥 먹었어요?",
+    "questionList": [
+      {
+        "name": "니이",
+        "question": "밥은 묵었나?"
+      }, {
+        "name": "어얼",
+        "question": "식사 했음?"
+      }, {
+        "name": "구울",
+        "question": "식사 하셨음?"
+      }
+    ],
+    "donationMoney": 154000
+  }
+  ```
+
+  > `uid` should match with current user
+
+  > `id` should unique for all RecommendQAs
